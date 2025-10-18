@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thư Tỏ Tình Dễ Thương</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .envelope, .letter {
+      background-color: #fff0f5;
+      border: 2px solid #ff99cc;
+      border-radius: 15px;
+      padding: 30px 40px;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(255, 153, 204, 0.3);
+      max-width: 450px;
+      transition: all 0.6s ease;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .letter {
+      display: none;
+    }
+
+    .letter h1 {
+      color: #ff3399;
+      font-size: 24px;
+      margin-bottom: 20px;
+      animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .letter p {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background-color: #ff66b2;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #ff3385;
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    .capoo {
+      width: 100px;
+      height: auto;
+      margin: 20px auto;
+      animation: wiggle 1s infinite ease-in-out;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      75% { transform: rotate(-3deg); }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope" id="envelope">
+    <h1>📩 You have a letter</h1>
+    <img src="https://kenh14cdn.com/2018/3/22/photo-1-15217334010281245931895.gif" alt="Capoo Love" class="capoo">
+    <button class="btn" onclick="openLetter()">Mở thư 💌</button>
+  </div>
+  <div class="letter" id="letter">
+    <h1>Send to my love</h1>
+    <p>Nếu cậu mở bức thư này thì cậu sẽ mụt bất ngờ đó ><</p>
+    <img src="https://kenh14cdn.com/2018/3/22/photo-1-15217334916681251317822.gif" alt="Cute Cat" class="capoo">
+    <button class="btn" onclick="respond('Yes')">Yes</button>
+    <button class="btn" onclick="respond('No')">No</button>
+  </div>
+
+  <script>
+    function openLetter() {
+      const envelope = document.getElementById("envelope");
+      const letter = document.getElementById("letter");
+
+      envelope.style.display = "none";
+      letter.style.display = "block";
+    }
+    function respond(answer) {
+      if (answer === "Yes") {
+        alert("Yayyy 💖 Cảm ơn cậu vì đã đồng ý! Bây giờ cậu là người yêu của Tphong nho ><");
+      } else {
+        alert("Không có 'No' ở đây đâu nha 😤 Giỡn hoài á, chọn lại đi! 🙈");
+      }
+    }
+  </script>
+
+</body>
+</html>
